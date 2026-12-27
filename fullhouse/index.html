@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full House</title>
+<meta name="claude:search" content="Full House, a room filling app for shared furnished homes. It lists open rooms and waiting tenants, scores each person on budget, move-in date, commute and flatmate habits, and plans who should take which room so none sits empty. Colourful cards, a serif headline, a room calendar and a floating bottom menu. Starts empty and saves in your browser. Also a flatmate matching tool, vacancy planner, co-living CRM or tenant waitlist.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Libre Caslon Condensed";font-weight:400 700;src:url(caslon-600.woff2)}@font-face{font-family:"Libre Caslon Condensed";font-weight:400 700;font-style:italic;src:url(caslon-600i.woff2)}
+:root{color-scheme:light;--bg:#fbfbf8;--sand:#eeebe5;--ink:#15102e;--mute:#5c5770;--line:#dcd8e0;--pink:#eb97b2;--brown:#76573e;--green:#3a7a67;--navy:#332d6e;--red:#a94541;--yel:#f9e898;--serif:"Libre Caslon Condensed","Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(28px,3.4vw,38px)}h3,.sf{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}h3{font-size:27px}i,em{font-family:var(--serif);font-weight:600;font-style:italic}
+.mute{color:var(--mute)}[hidden]{display:none!important}.sm{font-size:14px}
+button,.b{font:600 15px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;flex:none;transition:transform .12s,box-shadow .12s}
+.go{background:#000;color:#fff;border-color:#000;box-shadow:0 0 0 1.5px #fff inset,-3px 4px 0 var(--ink)}button:active{transform:translate(-1px,2px);box-shadow:none}.tx{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:4px;color:inherit}button:disabled{opacity:.5}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;min-height:46px;width:100%;padding:0 14px;border:1.5px solid #b9b4c4;border-radius:14px;background:#fff;color:var(--ink)}textarea{padding:12px 14px;min-height:130px;resize:vertical}input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--navy);flex:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#logo{position:fixed;top:14px;left:max(16px,3vw);z-index:5;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:7px 20px 10px;font:700 27px/1.1 var(--serif);color:var(--ink);text-decoration:none;box-shadow:0 6px 18px #15102e1f}
+#nav{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:7px;display:flex;gap:2px;box-shadow:0 10px 30px #15102e2e;max-width:calc(100vw - 20px)}
+#nav a,#nav button{min-height:46px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;display:flex;align-items:center;white-space:nowrap;border:0;background:none}#nav a.on{background:var(--sand)}#nav button{background:#000;color:#fff;box-shadow:none}
+#page{max-width:1280px;margin:0 auto;padding:84px max(16px,3vw) 0}#page>*{animation:up .28s cubic-bezier(.2,.7,.3,1)}
+.band{border-radius:36px;padding:clamp(26px,4vw,52px);position:relative;background-color:var(--c,var(--pink));color:var(--k,var(--ink));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 9l6-6 6 6 6-6 6 6' fill='none' stroke='%23000' stroke-opacity='.06' stroke-width='2'/%3E%3C/svg%3E")}
+.figs{display:flex;gap:14px 44px;flex-wrap:wrap;margin-top:26px}.figs b{display:block;font:600 40px/1 var(--serif)}.sec{margin-top:52px}.sec>.row{margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 13px;font-weight:600;font-size:14px;background:var(--c,var(--sand));color:var(--k,var(--ink));white-space:nowrap}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 10px 8px 22px;z-index:30;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px)}#toast button{min-height:36px;padding:0 16px}
+dialog{border:1.5px solid var(--ink);border-radius:28px;padding:28px;width:min(660px,calc(100vw - 20px));max-height:calc(100dvh - 30px);background:var(--bg);color:var(--ink);box-shadow:-8px 9px 0 var(--ink)}dialog::backdrop{background:#15102e8c}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.f .w{grid-column:1/-1}.f label,.lb{font-weight:600;font-size:14px;display:grid;gap:6px;align-content:start}.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;align-items:center;gap:8px;border:1.5px solid #b9b4c4;border-radius:99px;padding:8px 15px;font-weight:500;background:#fff;cursor:pointer}.chk label:has(:checked){background:var(--yel);border-color:var(--ink)}.err{color:var(--red);font-weight:600;min-height:1.5em}
+@media(max-width:600px){.f{grid-template-columns:1fr}#nav a,#nav button{padding:0 13px;font-size:14px}dialog{padding:20px}}
+/* today: the room calendar */
+.plan{display:grid;gap:12px}.pr{display:grid;grid-template-columns:200px minmax(0,1fr) 250px;gap:22px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px 22px}.pr h3 a{color:inherit;text-decoration:none}.pr h3 a:hover{text-decoration:underline}
+.cal{position:relative;height:46px;border-radius:14px;background:var(--sand);overflow:hidden}.cal span{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}.cal .u{color:var(--mute);font-weight:500}.cal .l{background:#cfe3db;color:#1f5a49}.cal .e{background:repeating-linear-gradient(-45deg,#a94541 0 9px,#b95551 9px 18px);color:#fff}.cal .n{background:var(--navy);color:#fff}.cal .o{background:repeating-linear-gradient(-45deg,#f4d8d6 0 9px,#eec5c2 9px 18px);color:#7a2623}
+.ax{position:relative;height:22px;margin:0 296px 6px 246px;font-size:13px;color:var(--mute)}.ax span{position:absolute;white-space:nowrap}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:center}.who a{color:inherit;font-weight:700}
+@media(max-width:940px){.pr{grid-template-columns:1fr;gap:14px}.ax{display:none}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}.card{border:1.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#fff;color:inherit;text-decoration:none;display:flex;flex-direction:column;box-shadow:-5px 6px 0 var(--ink);transition:transform .14s}.card:hover{transform:translateY(-3px)}.card .t{--c:var(--pink);height:112px;border-radius:0;padding:18px 22px;display:flex;align-items:flex-end}.card .t h3{font-size:34px}.card .d{padding:16px 22px 20px;display:grid;gap:10px}
+.doors{display:flex;gap:7px}.doors span{width:30px;height:42px;border-radius:15px 15px 3px 3px;border:1.5px solid var(--ink);background:#cfe3db}.doors .open{background:var(--red)}.doors .notice{background:var(--yel)}.doors .kept{background:var(--navy)}
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--sand);border-radius:28px;margin-bottom:20px;overflow:hidden}.room>div{padding:28px}.room .in{background:#fff;margin:16px;border-radius:20px;padding:22px}@media(max-width:860px){.room{grid-template-columns:1fr}.room .in{margin-top:0}}
+.cand{padding:16px 0;border-top:1.5px solid var(--line)}.cand:first-of-type{border:0;padding-top:4px}.sc{font:700 30px/1 var(--serif);width:48px;flex:none}.why{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.why li{font-size:14px;border-radius:99px;padding:3px 12px;background:#dfeee8;color:#1c5343}.why .x{background:#f8e0de;color:#7a2623}.why .q{background:var(--yel);color:#4d3f06}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 16px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}dl{margin:0}
+.ppl{border-top:1.5px solid var(--line)}.pp{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.5fr;gap:14px;padding:16px 4px;border-bottom:1.5px solid var(--line);color:inherit;text-decoration:none;align-items:center}.pp:hover{background:var(--sand)}@media(max-width:760px){.pp{grid-template-columns:1fr 1fr}}
+.zero{background:var(--sand);border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;gap:18px;justify-items:start}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:100%}.opts button{border-radius:24px;padding:22px;text-align:left;display:block;white-space:normal;min-height:140px;font-weight:500;color:var(--k,var(--ink));background:var(--c,#fff);box-shadow:-5px 6px 0 var(--ink)}.opts h3{margin-bottom:8px}
+body.gate :is(#nav){display:none}footer{max-width:1280px;margin:60px auto 0;padding:0 max(16px,3vw);color:var(--mute);font-size:14px}
+</style>
+<a id="logo" href="#today" aria-label="Full House, go to Today">full house</a>
+<main id="page"></main>
+<footer>Full House is a concept by Shresht Setty. It isn’t made by or affiliated with Flent. Your data stays in this browser.</footer>
+<nav id="nav" aria-label="Main"></nav>
+<dialog id="dlg" aria-label="Form"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="engine.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
