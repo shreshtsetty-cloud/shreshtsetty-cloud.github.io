@@ -42,11 +42,12 @@ dialog{border:1.5px solid var(--ink);border-radius:28px;padding:28px;width:min(6
 .kv{display:grid;grid-template-columns:130px 1fr;gap:8px 16px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}dl{margin:0}
 .ppl{border-top:1.5px solid var(--line)}.pp{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.5fr;gap:14px;padding:16px 4px;border-bottom:1.5px solid var(--line);color:inherit;text-decoration:none;align-items:center}.pp:hover{background:var(--sand)}@media(max-width:760px){.pp{grid-template-columns:1fr 1fr}}
 .zero{background:var(--sand);border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;gap:18px;justify-items:start}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:100%}.opts button{border-radius:24px;padding:22px;text-align:left;display:block;white-space:normal;min-height:140px;font-weight:500;color:var(--k,var(--ink));background:var(--c,#fff);box-shadow:-5px 6px 0 var(--ink)}.opts h3{margin-bottom:8px}
-body.gate :is(#nav){display:none}footer .pdf{margin-bottom:16px}footer{max-width:1280px;margin:60px auto 0;padding:0 max(16px,3vw);color:var(--mute);font-size:14px}
+body.gate :is(#nav){display:none}.pdf{position:fixed;top:15px;right:max(16px,3vw);z-index:5;min-height:46px}@media(max-width:420px){.pdf{padding:0 14px;font-size:14px}#logo{font-size:24px;padding:6px 16px 9px}}@media(max-width:360px){.pdf{padding:0 11px;font-size:13px;right:10px;gap:5px}#logo{left:10px;font-size:21px;padding:6px 13px 8px}}footer{max-width:1280px;margin:60px auto 0;padding:0 max(16px,3vw);color:var(--mute);font-size:14px}
 </style>
+<a class="b go pdf" href="shresht-for-flent.pdf" target="_blank" rel="noopener">Shresht for Flent <span aria-hidden="true">↗</span></a>
 <a id="logo" href="#today" aria-label="Full House, go to Today">full house</a>
 <main id="page"></main>
-<footer><a class="b go pdf" href="shresht-for-flent.pdf" target="_blank" rel="noopener">Shresht for Flent <span aria-hidden="true">↗</span></a><p>Full House is a concept by Shresht Setty. It isn’t made by or affiliated with Flent. Your data stays in this browser.</p></footer>
+<footer><p>Full House is a concept by Shresht Setty. It isn’t made by or affiliated with Flent. Your data stays in this browser.</p></footer>
 <nav id="nav" aria-label="Main"></nav>
 <dialog id="dlg" aria-label="Form"></dialog>
 <div id="toast" role="status" hidden></div>
