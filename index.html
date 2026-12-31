@@ -7343,6 +7343,20 @@ function askShow(i){const a=ASK[i];askPick=i;const box=$('.ask-a',AK);['.ask-g',
   box.hidden=false;$('[data-ak=go]',box).focus({preventScroll:true});}
 function askBack(){$('.ask-a',AK).hidden=true;['.ask-g','.ask-in','.ask-s','.ask-nd'].forEach(s=>{const e=$(s,AK);if(e)e.hidden=false;});askFilter($('input',AK).value);}
 AK&&AK.addEventListener('click',e=>{const b=e.target.closest('[data-ak=nd]');if(!b)return;needSel=b.dataset.n;askFilter($('input',AK).value);});
+/* debug: frame log from first frame */
+if(/[?&]debug/.test(location.search)){const F=window.__fr=[];let l=0;(function f(t){if(l)F.push([Math.round(t),Math.round(t-l),buildStarted?1:0,worldReady?1:0]);l=t;if(F.length<1500)requestAnimationFrame(f);})(0);requestAnimationFrame(t=>{});}
+/* v33: build the tower in smaller slices (one step per frame), after the blueprint intro */
+async function buildWorld(){const tb0=performance.now();const BC=window.__bc=[];const nf=()=>new Promise(r=>requestAnimationFrame(()=>r()));await FONTS;
+  const S=async(n,f)=>{const a=performance.now();f();BC.push([n,Math.round(performance.now()-a),Math.round(a-tStart)]);await nf();};
+  await S('sky',sky);await S('mats',mats);await S('atlas',()=>{SCR=new T.MeshBasicMaterial({map:screenAtlas(),toneMapped:false});});
+  await S('crowd',crowd);await S('city',city);await S('plaza',plaza);await S('cars',cars);await S('tower',tower);
+  await S('geo',()=>{BUILD='geo';geoFloor();});await S('ms',()=>{BUILD='ms';msFloor();});await S('hsg',hsgFloor);await S('ven',venFloor);await S('lab',labFloor);await S('lead',leadFloor);
+  await S('edu',()=>{eduFloor();BUILD=null;});await S('people',outdoorPeople);await S('trees',buildTrees);await S('roof',roofFloor);await S('testi',()=>{testimonials();BUILD=null;});
+  await S('finish',()=>{measureBoards();
+    for(const k in IM){IM[k].count=PEOPLE.length*(/^(arm|thigh|shin)$/.test(k)?2:1);}const t0=performance.now()/1000;PEOPLE.forEach(p=>updPerson(p,t0,0));for(const k in IM){IM[k].instanceMatrix.needsUpdate=true;if(IM[k].instanceColor)IM[k].instanceColor.needsUpdate=true;}
+    updCars(0);updFountain(0);for(const k of ORDER)setDoors(k,0);floorVis(null);shadowFocus(0,0,18,95);lightsAt(0,false);});
+  const a=performance.now();try{await R.compileAsync(world,cam);}catch(e){}BC.push(['compile',Math.round(performance.now()-a),Math.round(a-tStart)]);
+  BUILDMS=performance.now()-tb0;worldReady=true;resolveWorld();}
 
 /* =====================================================================
    4. LOOP
@@ -7376,7 +7390,7 @@ for(const p of PEOPLE){if(floor&&p.fl&&p.fl!==floor)continue;updPerson(p,tW,dt);
 if(/[?&]debug/.test(location.search))window.__tour={R,T,world,cam,get sun(){return sun},get scene(){return scene},FLOORS,PEOPLE,get buildMs(){return BUILDMS},get mode(){return mode},get floor(){return floor},get spot(){return spot},get busy(){return busy},get auto(){return auto},ROUTE};
 tStart=performance.now();camCtl='table';tableCam(0);applyCam();
 requestAnimationFrame(t=>{last=t;tStart=t;frame(t);sec.classList.add('ready');});
-setTimeout(startBuild,reduce?150:250);sec.addEventListener('pointerover',e=>{if(mode==='table'&&e.target.closest&&e.target.closest('.tu-start,.bp-lv,.bp-stamp,[data-go],[data-play]'))startBuild();});
+requestAnimationFrame(()=>setTimeout(startBuild,reduce?150:3000));sec.addEventListener('pointerover',e=>{if(mode==='table'&&performance.now()-tStart>2900&&e.target.closest&&e.target.closest('.tu-start,.bp-lv,.bp-stamp,[data-go],[data-play]'))startBuild();});
 })();
 
 </script>
